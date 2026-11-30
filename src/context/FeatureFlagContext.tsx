@@ -28,7 +28,7 @@ const FeatureFlagContext = createContext<FeatureFlagContextType | null>(null);
 
 function loadFlags(): FeatureFlags {
   try {
-    const stored = localStorage.getItem("marketx_feature_flags");
+    const stored = localStorage.getItem("Cash-fllow_feature_flags");
     if (stored) return { ...DEFAULT_FLAGS, ...JSON.parse(stored) };
   } catch {
     /* ignore */
@@ -45,7 +45,7 @@ export function FeatureFlagProvider({ children }: { children: ReactNode }) {
     setFlags((prev) => {
       const next = { ...prev, [flag]: value };
       try {
-        localStorage.setItem("marketx_feature_flags", JSON.stringify(next));
+        localStorage.setItem("Cash-fllow_feature_flags", JSON.stringify(next));
       } catch {
         /* ignore */
       }

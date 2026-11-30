@@ -383,7 +383,7 @@ export default function DisputeDetailView({ id, onClose, onChanged }: { id: stri
               <Fact label="Locked">{xlm(amountXlm)}</Fact>
               <Fact label="Open for">{s.openedAt ? durationLabel(s.openedAt) : "unknown"}</Fact>
               <Fact label="On-chain status">{s.chainStatus}</Fact>
-              <Fact label="Order">{s.recorded ? "Recorded in Lumenbay" : "Not recorded"}</Fact>
+              <Fact label="Order">{s.recorded ? "Recorded in Cash-fllow" : "Not recorded"}</Fact>
               <Fact label="Mediation">{detail.mediation ? (detail.mediation.concluded ? "Concluded" : `Open until ledger ${detail.mediation.expiresAt}`) : "None opened"}</Fact>
               <Fact label="Ledger now">{detail.currentLedger.toLocaleString()}</Fact>
             </dl>

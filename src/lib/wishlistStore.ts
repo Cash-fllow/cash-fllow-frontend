@@ -1,4 +1,4 @@
-const STORAGE_KEY = "marketx_wishlist";
+const STORAGE_KEY = "Cash-fllow_wishlist";
 
 export function getWishlist(): string[] {
   if (typeof window === "undefined") return [];

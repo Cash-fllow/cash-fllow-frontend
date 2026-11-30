@@ -27,7 +27,7 @@ import Spotlight from "@/components/landing/Spotlight";
 import ContractSnippet from "@/components/landing/ContractSnippet";
 
 export const metadata: Metadata = {
-  title: { absolute: "Lumenbay | Trade anything. Risk nothing." },
+  title: { absolute: "Cash-fllow | Trade anything. Risk nothing." },
   description:
     "A peer-to-peer marketplace where every payment is held in a Stellar smart contract until the buyer confirms delivery. Now in early access on testnet.",
 };
@@ -68,11 +68,11 @@ const STEPS = [
 
 const FAQ = [
   {
-    q: "Is Lumenbay live?",
-    a: "Lumenbay is in early access on the Stellar testnet. Everything works end to end, but payments use test XLM, which has no real value. Mainnet comes after testing and review.",
+    q: "Is Cash-fllow live?",
+    a: "Cash-fllow is in early access on the Stellar testnet. Everything works end to end, but payments use test XLM, which has no real value. Mainnet comes after testing and review.",
   },
   {
-    q: "Does Lumenbay ever hold my money?",
+    q: "Does Cash-fllow ever hold my money?",
     a: "No. Payments sit in a Soroban smart contract on Stellar. The contract's rules decide when funds move, not us and not the seller.",
   },
   {
@@ -125,7 +125,7 @@ export default function LandingPage() {
 
           <Reveal delay={200}>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-orange-100/75 sm:text-xl">
-              Lumenbay is a peer-to-peer marketplace where every payment waits in a Stellar smart
+              Cash-fllow is a peer-to-peer marketplace where every payment waits in a Stellar smart
               contract until you confirm the item arrived. Not held by us. Not held by the seller.
             </p>
           </Reveal>
@@ -207,7 +207,7 @@ export default function LandingPage() {
         </Reveal>
       </section>
 
-      {/* ───────────────────────── Old way vs Lumenbay ───────────────────────── */}
+      {/* ───────────────────────── Old way vs Cash-fllow ───────────────────────── */}
       <section className="relative mx-auto max-w-6xl px-4 pb-28 sm:px-6">
         <div className="grid gap-6 md:grid-cols-2">
           <Reveal>
@@ -240,7 +240,7 @@ export default function LandingPage() {
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-300/15 text-orange-200">
                   <ShieldCheck className="h-5 w-5" />
                 </span>
-                <h3 className="text-xl font-bold">The Lumenbay way</h3>
+                <h3 className="text-xl font-bold">The Cash-fllow way</h3>
               </div>
               <ul className="relative mt-6 flex flex-col gap-4">
                 {[
@@ -263,7 +263,7 @@ export default function LandingPage() {
       {/* ───────────────────────── Features bento ───────────────────────── */}
       <section id="features" className="relative mx-auto max-w-7xl scroll-mt-20 px-4 pb-28 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-orange-300">Why Lumenbay</p>
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-orange-300">Why Cash-fllow</p>
           <h2 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl">Trust, written in code.</h2>
         </Reveal>
 
@@ -316,7 +316,7 @@ export default function LandingPage() {
                 </span>
                 <h2 className="mt-5 text-4xl font-black tracking-tight">Try it on testnet, for free.</h2>
                 <p className="mt-4 text-orange-100/80">
-                  Lumenbay runs on the Stellar testnet while we build. Buy and sell with test XLM,
+                  Cash-fllow runs on the Stellar testnet while we build. Buy and sell with test XLM,
                   which has no real value, and help shape the marketplace before mainnet.
                 </p>
                 <Link
@@ -329,7 +329,7 @@ export default function LandingPage() {
               </div>
               <ol className="flex flex-col gap-3">
                 {[
-                  ["Create a Lumenbay account", "Email, Google or GitHub. Takes a minute."],
+                  ["Create a Cash-fllow account", "Email, Google or GitHub. Takes a minute."],
                   ["Install Freighter", "Stellar's browser wallet. Switch its network to Testnet."],
                   ["Grab free test XLM", "Fund your wallet from Stellar's Friendbot faucet."],
                   ["Make your first escrow trade", "Buy, ship, confirm, and watch the contract do its job."],
@@ -410,13 +410,13 @@ export default function LandingPage() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-orange-100/50 sm:flex-row sm:px-6">
           <div className="flex items-center gap-2">
             <Image src="/logo-icon.png" alt="" width={20} height={20} />
-            <span className="font-display font-bold text-white/80">Lumenbay</span>
+            <span className="font-display font-bold text-white/80">Cash-fllow</span>
             <span>© 2026</span>
           </div>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-white">Privacy</Link>
             <Link href="/terms" className="hover:text-white">Terms</Link>
-            <a href="https://github.com/Lumenbay" className="hover:text-white">GitHub</a>
+            <a href="https://github.com/Cash-fllow" className="hover:text-white">GitHub</a>
             <span className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/70">Built on Stellar</span>
           </div>
         </div>

@@ -29,7 +29,7 @@ export default function AuthBrandPanel({ headline, body }: { headline: ReactNode
         <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-lg">
           <Image src="/logo-icon.png" alt="" width={24} height={24} />
         </span>
-        <span className="font-display text-lg font-extrabold tracking-tight">Lumenbay</span>
+        <span className="font-display text-lg font-extrabold tracking-tight">Cash-fllow</span>
       </div>
 
       <div className="relative hidden lg:block">
@@ -61,7 +61,7 @@ export default function AuthBrandPanel({ headline, body }: { headline: ReactNode
       </div>
 
       <div className="relative hidden items-center justify-between text-xs text-orange-100/70 lg:flex">
-        <span>&copy; 2026 Lumenbay</span>
+        <span>&copy; 2026 Cash-fllow</span>
         <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 font-semibold text-white">
           Built on Stellar
         </span>

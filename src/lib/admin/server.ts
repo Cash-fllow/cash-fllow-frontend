@@ -61,7 +61,7 @@ export async function getAdminSession(): Promise<AdminSession | null> {
     .eq("id", data.user.id)
     .maybeSingle();
   if (error) {
-    console.error("[lumenbay:admin] role check failed", error);
+    console.error("[Cash-fllow:admin] role check failed", error);
     return null;
   }
   if (profile?.role !== "ADMIN") return null;
@@ -74,7 +74,7 @@ export async function requireAdmin(): Promise<AdminSession> {
   const { data } = await supabase.auth.getUser();
   if (!data.user) throw new OrderApiError(401, "Sign in again to continue.");
   const session = await getAdminSession();
-  if (!session) throw new OrderApiError(403, "Only Lumenbay admins can do that.");
+  if (!session) throw new OrderApiError(403, "Only Cash-fllow admins can do that.");
   return session;
 }
 
@@ -274,7 +274,7 @@ async function collectRows(force: boolean): Promise<{ rows: DisputeRow[]; chainE
   try {
     ({ escrows: chainEscrows, fresh } = await scanChain(force));
   } catch (e) {
-    console.error("[lumenbay:admin] chain scan failed", e);
+    console.error("[Cash-fllow:admin] chain scan failed", e);
     chainError = "Couldn't scan the contract right now; showing what the database knows.";
   }
   const byId = new Map(chainEscrows.map((e) => [e.id.toString(), e]));
@@ -290,7 +290,7 @@ async function collectRows(force: boolean): Promise<{ rows: DisputeRow[]; chainE
     if (error) throw dbError("load escrows to sync", error);
     for (const row of (data ?? []) as EscrowRow[]) {
       const chain = byId.get(String(row.chain_escrow_id));
-      if (chain) await applyChainState(admin, row, chain).catch((e) => console.error("[lumenbay:admin] sync failed", { id: row.chain_escrow_id, e: String(e) }));
+      if (chain) await applyChainState(admin, row, chain).catch((e) => console.error("[Cash-fllow:admin] sync failed", { id: row.chain_escrow_id, e: String(e) }));
     }
   }
 
@@ -381,7 +381,7 @@ export async function getDispute(id: bigint): Promise<DisputeDetail> {
 
   // Bring the row up to date first, so the page shows what the chain shows.
   const base = await findEscrowRow(admin, id);
-  if (base) await applyChainState(admin, base, chain).catch((e) => console.error("[lumenbay:admin] sync failed", String(e)));
+  if (base) await applyChainState(admin, base, chain).catch((e) => console.error("[Cash-fllow:admin] sync failed", String(e)));
 
   const { data: rowData, error } = await admin
     .from("escrows")
@@ -563,7 +563,7 @@ export async function recordResolution(session: AdminSession, id: bigint, input:
       state: onChain === "refund" ? "refunded" : "released",
       label: onChain === "refund" ? "Dispute resolved: refunded" : "Dispute resolved: released",
       actor: "admin",
-      description: `A Lumenbay admin resolved the dispute: ${summary}. Funds can be paid out after the 24-hour appeal window${claimableAt ? ` (ledger ${claimableAt})` : ""}.`,
+      description: `A Cash-fllow admin resolved the dispute: ${summary}. Funds can be paid out after the 24-hour appeal window${claimableAt ? ` (ledger ${claimableAt})` : ""}.`,
     });
   }
 
@@ -579,7 +579,7 @@ export async function recordResolution(session: AdminSession, id: bigint, input:
     client_at: now,
   });
 
-  console.info("[lumenbay:admin] dispute resolved", { escrow: id.toString(), outcome: onChain, admin: session.userId, tx: txHash });
+  console.info("[Cash-fllow:admin] dispute resolved", { escrow: id.toString(), outcome: onChain, admin: session.userId, tx: txHash });
   return { outcome: onChain, txHash, alreadyRecorded: false };
 }
 

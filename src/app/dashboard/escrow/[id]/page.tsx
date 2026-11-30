@@ -54,8 +54,8 @@ const STATUS_COPY: Record<string, { label: string; body: string; tone: string }>
 };
 
 const RULED_COPY: Record<"refund" | "release", { label: string; body: string; tone: string }> = {
-  refund: { label: "Refunded after review", body: "Lumenbay reviewed the dispute and refunded the buyer in full.", tone: "text-ok" },
-  release: { label: "Released after review", body: "Lumenbay reviewed the dispute and released the payment to the seller.", tone: "text-ok" },
+  refund: { label: "Refunded after review", body: "Cash-fllow reviewed the dispute and refunded the buyer in full.", tone: "text-ok" },
+  release: { label: "Released after review", body: "Cash-fllow reviewed the dispute and released the payment to the seller.", tone: "text-ok" },
 };
 
 const REASONS: { value: RefundReason; label: string }[] = [
@@ -87,7 +87,7 @@ export default function EscrowPage({ params }: { params: Promise<{ id: string }>
     try {
       setOrder(await getOrderByChainId(createClient(), user.id, escrowId.toString()));
     } catch (e) {
-      console.error("[lumenbay:orders] load order failed", e);
+      console.error("[Cash-fllow:orders] load order failed", e);
       setOrder(null);
     }
   }, [escrowId, user]);
@@ -286,7 +286,7 @@ export default function EscrowPage({ params }: { params: Promise<{ id: string }>
 
             {isSeller && !order && order !== undefined && holding && (
               <p className="rounded-2xl border border-line bg-surface-2 p-4 text-xs text-ink-muted">
-                This payment isn&apos;t linked to a Lumenbay order yet, so shipping can&apos;t be tracked here. It still pays out to you when the buyer confirms delivery.
+                This payment isn&apos;t linked to a Cash-fllow order yet, so shipping can&apos;t be tracked here. It still pays out to you when the buyer confirms delivery.
               </p>
             )}
 

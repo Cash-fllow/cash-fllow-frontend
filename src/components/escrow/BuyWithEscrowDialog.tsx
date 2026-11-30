@@ -168,7 +168,7 @@ export default function BuyWithEscrowDialog({ product, onClose }: { product: Pro
                 <Step
                   n={3}
                   title="Save your order"
-                  body="Lumenbay checks the payment on-chain and tells the seller. No signature needed."
+                  body="Cash-fllow checks the payment on-chain and tells the seller. No signature needed."
                   busyText="Checking the payment on-chain…"
                   state={saveState}
                 />
@@ -217,7 +217,7 @@ export default function BuyWithEscrowDialog({ product, onClose }: { product: Pro
           )}
 
           <p className="text-center text-[11px] leading-relaxed text-ink-faint">
-            Your wallet asks you to approve each step. Lumenbay never holds your funds or your keys.
+            Your wallet asks you to approve each step. Cash-fllow never holds your funds or your keys.
           </p>
         </div>
       </div>

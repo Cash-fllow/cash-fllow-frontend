@@ -29,7 +29,7 @@ export interface ActivityInput {
   href?: string;
 }
 
-export const ACTIVITY_STORAGE_KEY = "marketx_activity_feed";
+export const ACTIVITY_STORAGE_KEY = "Cash-fllow_activity_feed";
 
 export const DEFAULT_ACTIVITIES: ActivityItem[] = [
   {

@@ -116,7 +116,7 @@ export function FreighterNetworkMock() {
 }
 
 // ---------------------------------------------------------------------------
-// Lumenbay screens
+// Cash-fllow screens
 // ---------------------------------------------------------------------------
 
 function AppCard({ children, className }: { children: ReactNode; className?: string }) {
@@ -152,7 +152,7 @@ export function NavbarMock() {
     <Figure caption="On a computer, the top bar has a Buying / Selling switch and a Connect wallet button.">
       <AppCard className="max-w-[320px]">
         <div className="flex items-center justify-between gap-2 border-b border-line bg-bg/80 px-3 py-2.5">
-          <span className="font-display text-[12px] font-extrabold tracking-tight text-ink">Lumenbay</span>
+          <span className="font-display text-[12px] font-extrabold tracking-tight text-ink">Cash-fllow</span>
           <span className="relative flex items-center rounded-full border border-line bg-surface-2 p-0.5 text-[9px] font-bold">
             <span className="flex items-center gap-1 rounded-full bg-linear-to-r from-[#E0483B] to-[#FF7A59] px-2 py-1 text-white"><ShoppingBag className="h-2.5 w-2.5" />Buying</span>
             <span className="flex items-center gap-1 px-2 py-1 text-ink-muted"><Store className="h-2.5 w-2.5" />Selling</span>
@@ -213,7 +213,7 @@ export function PayoutMock() {
       <AppCard className="p-3">
         <div className="rounded-xl border border-accent-line bg-accent-soft p-3">
           <p className="text-[11px] font-bold text-ink">Set your payout wallet</p>
-          <p className="mt-1 text-[10px] leading-snug text-ink-muted">If you sell on Lumenbay, buyers&apos; payments are released to this wallet.</p>
+          <p className="mt-1 text-[10px] leading-snug text-ink-muted">If you sell on Cash-fllow, buyers&apos; payments are released to this wallet.</p>
           <span className={cn(btnAccent, "mt-2.5 rounded-lg")}>Use GCX4…7QPA for payouts</span>
         </div>
         <div className="mt-2 flex items-center gap-1.5 rounded-xl border border-ok-line bg-ok-bg px-3 py-2 text-[10px] font-semibold text-ok">
@@ -395,11 +395,11 @@ export function ConfirmMock() {
 
 export function TwoAccountsDiagram() {
   const sides = [
-    { role: "Buyer", icon: ShoppingBag, login: "Lumenbay login B", wallet: "Freighter account 2", tint: "from-[#8B7CF6] to-[#5B4BD6]" },
-    { role: "Seller", icon: Store, login: "Lumenbay login A", wallet: "Freighter account 1", tint: "from-[#E0483B] to-[#FF7A59]" },
+    { role: "Buyer", icon: ShoppingBag, login: "Cash-fllow login B", wallet: "Freighter account 2", tint: "from-[#8B7CF6] to-[#5B4BD6]" },
+    { role: "Seller", icon: Store, login: "Cash-fllow login A", wallet: "Freighter account 1", tint: "from-[#E0483B] to-[#FF7A59]" },
   ];
   return (
-    <Figure caption="Each side needs its own Lumenbay login and its own Freighter account.">
+    <Figure caption="Each side needs its own Cash-fllow login and its own Freighter account.">
       <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-3xl border border-line bg-surface-2 p-3 sm:gap-4 sm:p-5">
         {sides.map(({ role, icon: Icon, login, wallet, tint }, i) => (
           <div key={role} className={cn("min-w-0", i === 1 && "col-start-3")}>
@@ -425,7 +425,7 @@ export function DisputeFlow() {
   const steps = [
     { icon: Gavel, title: "Buyer opens a dispute", body: "Picks a reason and writes what went wrong." },
     { icon: Lock, title: "Money stays locked", body: "Nobody can move it. Not the buyer, not the seller." },
-    { icon: ShieldCheck, title: "An admin reviews it", body: "A Lumenbay admin looks at both sides." },
+    { icon: ShieldCheck, title: "An admin reviews it", body: "A Cash-fllow admin looks at both sides." },
   ];
   return (
     <div className="lb-vault lb-grain relative overflow-hidden rounded-3xl p-5 sm:p-6">
@@ -463,7 +463,7 @@ export function FeeReceipt({ price, feeBps }: { price: number; feeBps: number })
   const rows: { label: string; value: string; note?: string; strong?: boolean }[] = [
     { label: "Item price", value: `${price} XLM`, note: "What the buyer pays into escrow" },
     { label: "Network fees", value: "< 0.01 XLM", note: "Paid by whoever approves a step" },
-    { label: `Lumenbay fee (${feeBps / 100}%)`, value: `− ${fee} XLM`, note: "Taken from the seller's payout" },
+    { label: `Cash-fllow fee (${feeBps / 100}%)`, value: `− ${fee} XLM`, note: "Taken from the seller's payout" },
     { label: "Seller receives", value: `${price - fee} XLM`, strong: true },
   ];
   return (

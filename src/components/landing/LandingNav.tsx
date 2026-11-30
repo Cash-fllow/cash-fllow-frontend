@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 
 const LINKS = [
   { href: "#how", label: "How it works" },
-  { href: "#features", label: "Why Lumenbay" },
+  { href: "#features", label: "Why Cash-fllow" },
   { href: "#testnet", label: "Testnet" },
   { href: "#faq", label: "FAQ" },
 ];
@@ -32,7 +32,7 @@ export default function LandingNav() {
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white shadow-lg shadow-orange-500/30">
             <Image src="/logo-icon.png" alt="" width={22} height={22} priority />
           </span>
-          <span className="font-display text-base font-extrabold tracking-tight text-white sm:text-lg">Lumenbay</span>
+          <span className="font-display text-base font-extrabold tracking-tight text-white sm:text-lg">Cash-fllow</span>
         </Link>
 
         <div className="hidden items-center gap-8 md:flex">

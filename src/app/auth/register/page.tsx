@@ -99,7 +99,7 @@ export default function RegisterPage() {
             </span>
           </>
         }
-        body="Whether you're buying the latest tech or selling handmade goods, Lumenbay keeps every transaction safe with escrow smart contracts."
+        body="Whether you're buying the latest tech or selling handmade goods, Cash-fllow keeps every transaction safe with escrow smart contracts."
       />
 
       <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-4 py-10 lg:w-1/2 lg:flex-none lg:bg-surface lg:p-6">
@@ -107,7 +107,7 @@ export default function RegisterPage() {
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-lg">
             <Image src="/logo-icon.png" alt="" width={24} height={24} />
           </span>
-          <span className="font-display text-lg font-extrabold tracking-tight text-white">Lumenbay</span>
+          <span className="font-display text-lg font-extrabold tracking-tight text-white">Cash-fllow</span>
         </Link>
 
         <div className="relative w-full max-w-sm rounded-3xl border border-white/20 bg-surface p-6 shadow-2xl shadow-orange-950/40 sm:p-8 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
@@ -115,7 +115,7 @@ export default function RegisterPage() {
             <h1 className="font-display text-3xl font-extrabold text-ink tracking-tight mb-1">
               Create your account
             </h1>
-            <p className="text-sm text-ink-faint">Start trading on Lumenbay today</p>
+            <p className="text-sm text-ink-faint">Start trading on Cash-fllow today</p>
           </div>
 
           {/* Role selector */}

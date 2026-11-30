@@ -3,7 +3,7 @@ import SellerHub from "@/components/selling/SellerHub";
 
 export const metadata: Metadata = {
   title: "Seller hub",
-  description: "Orders to ship, sales, earnings and listings on Lumenbay.",
+  description: "Orders to ship, sales, earnings and listings on Cash-fllow.",
 };
 
 export default function SellingDashboard() {

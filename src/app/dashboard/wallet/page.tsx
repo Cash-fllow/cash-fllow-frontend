@@ -183,7 +183,7 @@ function PayoutPanel() {
     return (
       <div className={`${box} border-accent-line bg-accent-soft text-ink`}>
         <p className="font-bold">Set your payout wallet</p>
-        <p className="mt-1 text-ink-muted">If you sell on Lumenbay, buyers&apos; payments are released to this wallet. You only need this to sell.</p>
+        <p className="mt-1 text-ink-muted">If you sell on Cash-fllow, buyers&apos; payments are released to this wallet. You only need this to sell.</p>
         <button onClick={() => wallet.savePayoutAddress()} disabled={wallet.savingPayout} className={btn}>
           {wallet.savingPayout && <Loader2 className="h-4 w-4 animate-spin" />} Use {short(wallet.address)} for payouts
         </button>

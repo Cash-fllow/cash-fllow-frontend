@@ -73,7 +73,7 @@ export default function SellerHub() {
           <HubHero
             eyebrow="Selling"
             title="Seller hub"
-            figureLabel="Earned on Lumenbay"
+            figureLabel="Earned on Cash-fllow"
             figure={loading ? "…" : xlm(earned)}
             stats={[
               { label: "To ship", value: loading ? "–" : String(toShip.length) },

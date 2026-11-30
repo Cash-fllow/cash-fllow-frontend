@@ -13,7 +13,7 @@ export default function LegalPage({
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
       <Link href="/" className="text-sm text-accent hover:text-accent-hover">
-        &larr; Back to Lumenbay
+        &larr; Back to Cash-fllow
       </Link>
       <h1 className="font-display mt-6 text-4xl font-extrabold tracking-tight text-ink">{title}</h1>
       <p className="mt-1 text-sm text-ink-faint">Last updated {updated}</p>

@@ -3,7 +3,7 @@ import LegalPage from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "What Lumenbay collects, why, and how you stay in control of it.",
+  description: "What Cash-fllow collects, why, and how you stay in control of it.",
 };
 
 export default function PrivacyPage() {
@@ -11,7 +11,7 @@ export default function PrivacyPage() {
     <LegalPage title="Privacy Policy" updated="21 November 2026">
       <section>
         <p>
-          Lumenbay is a peer-to-peer marketplace where payments are held in a Stellar smart contract
+          Cash-fllow is a peer-to-peer marketplace where payments are held in a Stellar smart contract
           until the buyer confirms delivery. This page explains what we collect, why, and the choices
           you have.
         </p>
@@ -75,8 +75,8 @@ export default function PrivacyPage() {
         <p>
           You can update your profile at any time, and ask us to export or delete your account data by
           opening an issue at{" "}
-          <a className="text-accent hover:text-accent-hover" href="https://github.com/Lumenbay">
-            github.com/Lumenbay
+          <a className="text-accent hover:text-accent-hover" href="https://github.com/Cash-fllow">
+            github.com/Cash-fllow
           </a>
           . Deleting your account removes your off-chain data; on-chain records remain.
         </p>
@@ -85,7 +85,7 @@ export default function PrivacyPage() {
       <section>
         <h2>Changes</h2>
         <p>
-          Lumenbay is in early access on the Stellar testnet. We will update this policy as the product
+          Cash-fllow is in early access on the Stellar testnet. We will update this policy as the product
           changes and note the date at the top of this page.
         </p>
       </section>

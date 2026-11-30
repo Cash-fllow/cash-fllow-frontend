@@ -16,14 +16,14 @@ const COLUMNS: { title: string; links: [string, string][] }[] = [
     title: "Account",
     links: [
       ["My purchases", "/dashboard/buying"],
-      ["Sell on Lumenbay", "/dashboard/selling"],
+      ["Sell on Cash-fllow", "/dashboard/selling"],
       ["Wallet", "/dashboard/wallet"],
       ["Help", "/help"],
       ["Testnet guide", "/help/testnet"],
     ],
   },
   {
-    title: "Lumenbay",
+    title: "Cash-fllow",
     links: [
       ["Privacy", "/privacy"],
       ["Terms", "/terms"],
@@ -42,7 +42,7 @@ export default function HomeFooter() {
               <span className="grid h-8 w-8 place-items-center rounded-[10px] bg-white shadow-[0_0_0_1px_var(--line)]">
                 <Image src="/logo-icon.png" alt="" width={20} height={20} />
               </span>
-              <span className="font-display text-lg font-bold tracking-tight text-ink">Lumenbay</span>
+              <span className="font-display text-lg font-bold tracking-tight text-ink">Cash-fllow</span>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-ink-muted">
               The peer-to-peer marketplace where every payment waits in a Stellar smart contract
@@ -66,10 +66,10 @@ export default function HomeFooter() {
                       </Link>
                     </li>
                   ))}
-                  {title === "Lumenbay" && (
+                  {title === "Cash-fllow" && (
                     <li>
                       <a
-                        href="https://github.com/Lumenbay"
+                        href="https://github.com/Cash-fllow"
                         className="text-sm text-ink-muted transition-colors hover:text-accent"
                       >
                         GitHub
@@ -83,7 +83,7 @@ export default function HomeFooter() {
         </div>
 
         <div className="mt-14 flex flex-col gap-2 border-t border-line pt-6 text-xs text-ink-faint sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Lumenbay</p>
+          <p>© 2026 Cash-fllow</p>
           <p>Built on Stellar · Prices in XLM are converted from the seller&apos;s USD price</p>
         </div>
       </div>
@@ -92,7 +92,7 @@ export default function HomeFooter() {
         aria-hidden
         className="font-display pointer-events-none -mb-[0.24em] select-none text-center text-[11vw] font-extrabold leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_var(--line-strong)]"
       >
-        Lumenbay
+        Cash-fllow
       </p>
     </footer>
   );

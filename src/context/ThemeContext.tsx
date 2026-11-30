@@ -30,9 +30,9 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-const STORAGE_KEY = "marketx-theme";
+const STORAGE_KEY = "Cash-fllow-theme";
 /** Lets one tab's change reach every provider in this tab immediately. */
-const CHANGE_EVENT = "marketx-theme-change";
+const CHANGE_EVENT = "Cash-fllow-theme-change";
 
 /**
  * The theme lives in two places outside React — localStorage and the device's

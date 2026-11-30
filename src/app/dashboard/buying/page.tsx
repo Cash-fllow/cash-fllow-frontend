@@ -85,7 +85,7 @@ export default function BuyingDashboard() {
           >
             <p className="mt-3 flex max-w-md items-start gap-2 text-xs text-white/60">
               <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FFB4A2]" aria-hidden />
-              Sellers only get paid when you confirm an item arrived. Until then the XLM sits in the escrow contract, not with Lumenbay.
+              Sellers only get paid when you confirm an item arrived. Until then the XLM sits in the escrow contract, not with Cash-fllow.
             </p>
           </HubHero>
 

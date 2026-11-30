@@ -25,7 +25,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <ShieldAlert className="h-6 w-6" aria-hidden />
           </span>
           <h1 className="font-display text-2xl font-bold text-ink">Admins only</h1>
-          <p className="text-sm text-ink-muted">This area is for Lumenbay staff who resolve disputes. Your account doesn&apos;t have admin access.</p>
+          <p className="text-sm text-ink-muted">This area is for Cash-fllow staff who resolve disputes. Your account doesn&apos;t have admin access.</p>
           <Link href="/dashboard/buying" className="mt-2 rounded-full bg-accent px-4 py-2 text-xs font-bold text-on-accent hover:bg-accent-hover">
             Back to your dashboard
           </Link>

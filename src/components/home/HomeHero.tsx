@@ -52,7 +52,7 @@ export default function HomeHero({
           </h1>
 
           <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-white/65 sm:text-base">
-            Every payment on Lumenbay waits in a Stellar smart contract until you confirm the item
+            Every payment on Cash-fllow waits in a Stellar smart contract until you confirm the item
             arrived. Not with us. Not with the seller.
           </p>
 
@@ -154,7 +154,7 @@ export default function HomeHero({
           ) : (
             <div className="relative overflow-hidden rounded-[28px] border border-white/15 p-2 sm:mx-10">
               <div className="aspect-[4/5] overflow-hidden rounded-[22px]">
-                <ListingPlaceholder seed="lumenbay" category="Your listing here" size="hero" />
+                <ListingPlaceholder seed="Cash-fllow" category="Your listing here" size="hero" />
               </div>
             </div>
           )}

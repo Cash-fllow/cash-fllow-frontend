@@ -134,7 +134,7 @@ function LoginForm() {
             </span>
           </>
         }
-        body="Every transaction on Lumenbay is secured by Stellar smart contract escrow. Your payment only releases when you confirm delivery."
+        body="Every transaction on Cash-fllow is secured by Stellar smart contract escrow. Your payment only releases when you confirm delivery."
       />
 
       <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-4 py-10 lg:w-1/2 lg:flex-none lg:bg-surface lg:p-6">
@@ -145,7 +145,7 @@ function LoginForm() {
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-lg">
             <Image src="/logo-icon.png" alt="" width={24} height={24} />
           </span>
-          <span className="font-display text-lg font-extrabold tracking-tight text-white">Lumenbay</span>
+          <span className="font-display text-lg font-extrabold tracking-tight text-white">Cash-fllow</span>
         </Link>
 
         <div className="relative w-full max-w-sm rounded-3xl border border-white/20 bg-surface p-6 shadow-2xl shadow-orange-950/40 sm:p-8 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
@@ -154,7 +154,7 @@ function LoginForm() {
               Welcome back
               <span className="ml-2 inline-block h-2.5 w-2.5 rounded-full bg-linear-to-br from-[#FF6B5B] to-[#FF9B7A] align-middle" aria-hidden />
             </h1>
-            <p className="text-sm text-ink-faint">Sign in to your Lumenbay account</p>
+            <p className="text-sm text-ink-faint">Sign in to your Cash-fllow account</p>
           </div>
 
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">

@@ -13,9 +13,9 @@ import {
 } from "@/lib/stellar/freighter";
 
 /**
- * Wallet state for the signed-in Lumenbay user.
+ * Wallet state for the signed-in Cash-fllow user.
  *
- * Freighter's permission is per browser, not per Lumenbay account, so the
+ * Freighter's permission is per browser, not per Cash-fllow account, so the
  * connection is scoped to the user here: it resets whenever the user changes,
  * reconnects silently only when Freighter is on that user's saved payout
  * wallet, and never changes the payout wallet without an explicit call to
@@ -45,8 +45,8 @@ interface WalletState {
 
 const WalletContext = createContext<WalletState | undefined>(undefined);
 
-/** Last wallet each Lumenbay user connected, so a reload reconnects only their own wallet. */
-const rememberedKey = (userId: string) => `lumenbay-wallet:${userId}`;
+/** Last wallet each Cash-fllow user connected, so a reload reconnects only their own wallet. */
+const rememberedKey = (userId: string) => `Cash-fllow-wallet:${userId}`;
 
 function remembered(userId: string): string | null {
   try {
@@ -86,7 +86,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const [savingPayout, setSavingPayout] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Each Lumenbay user starts from a clean slate; reconnect only to their own saved wallet.
+  // Each Cash-fllow user starts from a clean slate; reconnect only to their own saved wallet.
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -163,7 +163,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       const duplicate = /duplicate|unique/i.test(e instanceof Error ? e.message : String(e));
       setError(
         duplicate
-          ? "This wallet is already the payout wallet of another Lumenbay account. Use a different wallet account for each Lumenbay login."
+          ? "This wallet is already the payout wallet of another Cash-fllow account. Use a different wallet account for each Cash-fllow login."
           : "Couldn't save your payout wallet. Please try again.",
       );
       return false;

@@ -27,7 +27,7 @@ export function useOrders(side: "buying" | "selling") {
         setError(null);
       })
       .catch((e: unknown) => {
-        console.error("[lumenbay:orders] list failed", e);
+        console.error("[Cash-fllow:orders] list failed", e);
         setError("Couldn't load your orders. Check your connection and try again.");
         setOrders((prev) => prev ?? []);
       });

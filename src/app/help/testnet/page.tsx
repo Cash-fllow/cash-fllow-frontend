@@ -57,7 +57,7 @@ import { STELLAR } from "@/lib/stellar/config";
 export const metadata: Metadata = {
   title: "Getting started on testnet",
   description:
-    "A plain-English, step-by-step guide to trying Lumenbay with free test money: set up Freighter, get test XLM, then buy and sell with escrow.",
+    "A plain-English, step-by-step guide to trying Cash-fllow with free test money: set up Freighter, get test XLM, then buy and sell with escrow.",
 };
 
 const FEE = `${STELLAR.feeBps / 100}%`;
@@ -78,7 +78,7 @@ const TOC: TocItem[] = [
 const ROUTE = [
   { icon: Puzzle, label: "Install Freighter", href: "#install-freighter" },
   { icon: Globe, label: "Switch it to Testnet", href: "#switch-testnet" },
-  { icon: LogIn, label: "Sign in to Lumenbay", href: "#sign-in" },
+  { icon: LogIn, label: "Sign in to Cash-fllow", href: "#sign-in" },
   { icon: Plug, label: "Connect your wallet", href: "#connect-wallet" },
   { icon: Droplets, label: "Get free test XLM", href: "#get-test-xlm" },
 ];
@@ -138,10 +138,10 @@ function Hero() {
             <FlaskConical className="h-3.5 w-3.5" aria-hidden /> Testnet guide
           </p>
           <h1 className="font-display mt-5 text-[34px] font-extrabold min-[420px]:text-[40px] leading-[0.98] tracking-[-0.035em] text-white sm:text-6xl">
-            Try Lumenbay with <span className="lb-ember-text">play money</span>
+            Try Cash-fllow with <span className="lb-ember-text">play money</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
-            Lumenbay runs on Stellar&apos;s test network for now. The money is free and pretend, so you can buy, sell and
+            Cash-fllow runs on Stellar&apos;s test network for now. The money is free and pretend, so you can buy, sell and
             make mistakes without losing a thing. This guide walks you through it, one small step at a time.
           </p>
           <ul className="mt-6 flex flex-wrap gap-2 text-xs font-semibold text-white/80">
@@ -230,11 +230,11 @@ function WhatIsTestnet() {
         ))}
       </div>
       <div className="rounded-3xl border border-line bg-surface-2 p-5 sm:p-6">
-        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent">How Lumenbay works, in one breath</p>
+        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent">How Cash-fllow works, in one breath</p>
         <ol className="mt-4 grid gap-3 sm:grid-cols-4">
           {[
             { icon: Wallet, t: "Buyer pays", d: "The money goes into a locked box on Stellar, called escrow." },
-            { icon: Lock, t: "It stays locked", d: "Not the seller, not Lumenbay: nobody can touch it." },
+            { icon: Lock, t: "It stays locked", d: "Not the seller, not Cash-fllow: nobody can touch it." },
             { icon: Truck, t: "Seller ships", d: "They send the item, knowing the money is there." },
             { icon: PackageCheck, t: "Buyer confirms", d: `The seller is paid, minus a ${FEE} fee.` },
           ].map(({ icon: Icon, t, d }, i) => (
@@ -277,7 +277,7 @@ function Setup() {
         visual={<FreighterPhraseMock />}
       >
         <p>
-          A <strong>wallet</strong> is an app that holds your money and lets you approve payments. Lumenbay uses one
+          A <strong>wallet</strong> is an app that holds your money and lets you approve payments. Cash-fllow uses one
           called <strong>Freighter</strong>. It sits in your browser, like an ad-blocker does.
         </p>
         <Actions
@@ -290,17 +290,17 @@ function Setup() {
         />
         <Callout kind="warn" title="Your recovery phrase is the master key">
           Anyone who has those 12 words can take everything in the wallet. <strong>Never type them into a website</strong>,
-          and never share them with anyone, even someone saying they&apos;re from Lumenbay. We will never ask.
+          and never share them with anyone, even someone saying they&apos;re from Cash-fllow. We will never ask.
         </Callout>
         <Callout kind="info" title="A funny name at the top?">
           Freighter gives your account a name, for example <strong>&ldquo;Varial&rdquo;</strong> or &ldquo;Account 1&rdquo;. That&apos;s
-          just a label on your computer. It doesn&apos;t need to match your name or your Lumenbay account.
+          just a label on your computer. It doesn&apos;t need to match your name or your Cash-fllow account.
         </Callout>
       </GuideStep>
 
       <GuideStep id="switch-testnet" n={2} icon={Globe} title="Switch Freighter to Testnet" visual={<FreighterNetworkMock />}>
         <p>
-          Freighter starts on the real network, called <strong>Mainnet</strong>. Lumenbay&apos;s play money lives on{" "}
+          Freighter starts on the real network, called <strong>Mainnet</strong>. Cash-fllow&apos;s play money lives on{" "}
           <strong>Testnet</strong>, so tell Freighter to look there.
         </p>
         <Actions
@@ -312,12 +312,12 @@ function Setup() {
         />
         <p>The label at the top of Freighter now says Testnet. You can switch back any time.</p>
         <Callout kind="tip">
-          If Lumenbay ever says <Quote>Your wallet is on the wrong network</Quote>, this is the setting to check.
+          If Cash-fllow ever says <Quote>Your wallet is on the wrong network</Quote>, this is the setting to check.
         </Callout>
       </GuideStep>
 
-      <GuideStep id="sign-in" n={3} icon={LogIn} title="Create a Lumenbay account" visual={<SignInMock />}>
-        <p>Your Lumenbay account keeps your orders and listings together. Your wallet is separate, and you connect it next.</p>
+      <GuideStep id="sign-in" n={3} icon={LogIn} title="Create a Cash-fllow account" visual={<SignInMock />}>
+        <p>Your Cash-fllow account keeps your orders and listings together. Your wallet is separate, and you connect it next.</p>
         <Actions
           items={[
             <>Go to <Link href="/auth/register" className={link}>Sign up</Link> and fill in your name, email and a password. If we email you a link to confirm, open it.</>,
@@ -329,12 +329,12 @@ function Setup() {
         </p>
       </GuideStep>
 
-      <GuideStep id="connect-wallet" n={4} icon={Plug} title="Connect your wallet to Lumenbay" visual={<NavbarMock />}>
-        <p>Connecting lets Lumenbay see your wallet&apos;s address and balance. It can&apos;t move money without asking you first.</p>
+      <GuideStep id="connect-wallet" n={4} icon={Plug} title="Connect your wallet to Cash-fllow" visual={<NavbarMock />}>
+        <p>Connecting lets Cash-fllow see your wallet&apos;s address and balance. It can&apos;t move money without asking you first.</p>
         <Actions
           items={[
             <>On a computer, click <Ui>Connect wallet</Ui> in the top bar. On a small screen, open your profile menu, go to <Ui>Wallet</Ui>, and tap <Ui>Connect wallet</Ui> there.</>,
-            <>Freighter pops up and asks if Lumenbay may see your address. Click to approve.</>,
+            <>Freighter pops up and asks if Cash-fllow may see your address. Click to approve.</>,
             <>The top bar now shows your short address and balance, with a small green dot.</>,
           ]}
         />
@@ -346,7 +346,7 @@ function Setup() {
 
       <GuideStep id="get-test-xlm" n={5} icon={Droplets} title="Get free test XLM" visual={<FriendbotMock />}>
         <p>
-          A brand-new wallet is empty. Lumenbay will say <Quote>This account isn&apos;t on the network yet. Fund it to start.</Quote>{" "}
+          A brand-new wallet is empty. Cash-fllow will say <Quote>This account isn&apos;t on the network yet. Fund it to start.</Quote>{" "}
           That&apos;s expected.
         </p>
         <Actions
@@ -382,7 +382,7 @@ function Selling() {
       <GuideStep id="payout-wallet" n="S1" icon={Wallet} title="Set your payout wallet" visual={<PayoutMock />}>
         <p>
           Your <strong>payout wallet</strong> is where your sales money lands. When a buyer confirms delivery, the escrow
-          sends the money straight there. Lumenbay never holds it in between, so it has to know where to send it.
+          sends the money straight there. Cash-fllow never holds it in between, so it has to know where to send it.
         </p>
         <Actions
           items={[
@@ -394,7 +394,7 @@ function Selling() {
         <Callout kind="warn" title="Why it matters">
           Without a payout wallet, <strong>you can&apos;t publish a listing</strong>, and buyers see{" "}
           <Quote>This seller hasn&apos;t connected a payout wallet yet</Quote> and can&apos;t pay you. Each wallet can be the
-          payout wallet of only one Lumenbay account.
+          payout wallet of only one Cash-fllow account.
         </Callout>
       </GuideStep>
 
@@ -404,7 +404,7 @@ function Selling() {
             <>Open the <Link href="/dashboard/selling" className={link}>Seller hub</Link> and tap <Ui>List an item</Ui>, or use the <Ui>Sell an item</Ui> button in the top bar (the <Ui>+</Ui> button on a phone).</>,
             <>Give it a name, pick a category and write a short description (at least 30 characters: condition, age, what&apos;s included).</>,
             <>Add at least one photo.</>,
-            <>Set a price in US dollars. Lumenbay shows buyers the matching amount in XLM.</>,
+            <>Set a price in US dollars. Cash-fllow shows buyers the matching amount in XLM.</>,
             <>Tap <Ui>Publish listing</Ui>. You land on your item&apos;s page, live in the marketplace.</>,
           ]}
         />
@@ -495,7 +495,7 @@ function Buying() {
 
       <GuideStep id="order-saved" n="B3" icon={ShieldCheck} title="Your order is saved automatically">
         <p>
-          After the second approval, Lumenbay checks the payment on Stellar and saves the order to your account. It tells the
+          After the second approval, Cash-fllow checks the payment on Stellar and saves the order to your account. It tells the
           seller too. You don&apos;t need to sign anything for this step.
         </p>
         <p>The button changes to <Quote>Order placed · View order</Quote>. Tap it to see your order.</p>
@@ -554,7 +554,7 @@ function BothSides() {
       <TwoAccountsDiagram />
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-3xl border border-line bg-surface p-5">
-          <p className="flex items-center gap-2 font-display text-base font-bold text-ink"><Users className="h-4 w-4 text-accent" aria-hidden /> Two Lumenbay logins</p>
+          <p className="flex items-center gap-2 font-display text-base font-bold text-ink"><Users className="h-4 w-4 text-accent" aria-hidden /> Two Cash-fllow logins</p>
           <p className="mt-2 text-sm leading-relaxed text-ink-muted">
             For example, one with your email and one with Google or GitHub. Or use a second email address.
           </p>
@@ -581,8 +581,8 @@ function BothSides() {
           seller open side by side.
         </Callout>
         <Callout kind="info" title="If you mix them up">
-          Lumenbay says <Quote>This is your own listing. Switch to a different wallet account to test buying it.</Quote> or{" "}
-          <Quote>You can&apos;t buy your own listing.</Quote> Switch both the Lumenbay login and the Freighter account.
+          Cash-fllow says <Quote>This is your own listing. Switch to a different wallet account to test buying it.</Quote> or{" "}
+          <Quote>You can&apos;t buy your own listing.</Quote> Switch both the Cash-fllow login and the Freighter account.
         </Callout>
       </GuideStep>
     </GuideSection>
@@ -630,9 +630,9 @@ function Fees() {
         <FeeReceipt price={100} feeBps={STELLAR.feeBps} />
         <div className="flex flex-col gap-3">
           {[
-            { icon: Store, t: `${FEE} Lumenbay fee, paid by the seller`, d: "It's taken out when the payment is released. The buyer never pays it." },
+            { icon: Store, t: `${FEE} Cash-fllow fee, paid by the seller`, d: "It's taken out when the payment is released. The buyer never pays it." },
             { icon: Hash, t: "Network fees under 0.01 XLM", d: "Stellar charges a tiny amount for each step you approve. Usually a tiny fraction of a cent's worth." },
-            { icon: Lock, t: "Why you need about 2 XLM extra", d: "Every Stellar account must keep a small minimum balance, called the reserve. It can't be spent, so Lumenbay asks for a little extra on top of the price." },
+            { icon: Lock, t: "Why you need about 2 XLM extra", d: "Every Stellar account must keep a small minimum balance, called the reserve. It can't be spent, so Cash-fllow asks for a little extra on top of the price." },
           ].map(({ icon: Icon, t, d }) => (
             <div key={t} className="flex gap-3 rounded-2xl border border-line bg-surface p-4">
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
@@ -667,7 +667,7 @@ function Troubleshooting() {
           <Actions
             items={[
               <>Open Freighter → <Ui>Settings</Ui> → <Ui>Network</Ui> → <Ui>Testnet</Ui>.</>,
-              <>Back in Lumenbay, tap <Ui>I&apos;ve switched</Ui> in the checkout, or refresh the Wallet page.</>,
+              <>Back in Cash-fllow, tap <Ui>I&apos;ve switched</Ui> in the checkout, or refresh the Wallet page.</>,
             ]}
           />
         </Faq>
@@ -694,7 +694,7 @@ function Troubleshooting() {
         </Faq>
 
         <Faq icon={Store} question="“This seller hasn't connected a payout wallet yet”">
-          <p>The seller hasn&apos;t told Lumenbay where to send their money, so nobody can pay them yet. There&apos;s nothing to fix on your side.</p>
+          <p>The seller hasn&apos;t told Cash-fllow where to send their money, so nobody can pay them yet. There&apos;s nothing to fix on your side.</p>
           <p>
             If <strong>you</strong> are the seller, open the <Link href="/dashboard/wallet" className={link}>Wallet page</Link>,
             connect your wallet and tap <Ui>Use G… for payouts</Ui>. See <a href="#payout-wallet" className={link}>setting your payout wallet</a>.
@@ -702,8 +702,8 @@ function Troubleshooting() {
         </Faq>
 
         <Faq icon={Users} question="“This is your own listing” or “You can't buy your own listing”">
-          <p>The connected wallet, or the Lumenbay login, belongs to the seller. You can&apos;t buy from yourself.</p>
-          <p>To test buying, use a second Lumenbay login and a second Freighter account. <a href="#both-sides" className={link}>Here&apos;s how</a>.</p>
+          <p>The connected wallet, or the Cash-fllow login, belongs to the seller. You can&apos;t buy from yourself.</p>
+          <p>To test buying, use a second Cash-fllow login and a second Freighter account. <a href="#both-sides" className={link}>Here&apos;s how</a>.</p>
         </Faq>
 
         <div id="faq-not-saved" className="scroll-mt-28">
@@ -728,17 +728,17 @@ function Troubleshooting() {
             the money or open a dispute.
           </p>
           <p>
-            In Freighter, switch to the account whose address ends with those characters, then reconnect in Lumenbay. If the
+            In Freighter, switch to the account whose address ends with those characters, then reconnect in Cash-fllow. If the
             page says <Quote>The connected wallet isn&apos;t the buyer or the seller in this order</Quote>, it&apos;s the same fix.
           </p>
         </Faq>
 
-        <Faq icon={Wallet} question="“This isn't your payout wallet” or “already the payout wallet of another Lumenbay account”">
+        <Faq icon={Wallet} question="“This isn't your payout wallet” or “already the payout wallet of another Cash-fllow account”">
           <p>
             The first means you&apos;re connected with a different Freighter account than the one you get paid to. Either switch
             accounts in Freighter, or tap <Ui>Make … my payout wallet instead</Ui> if you really want to change it.
           </p>
-          <p>The second means another Lumenbay login already uses that wallet for payouts. Give each login its own Freighter account.</p>
+          <p>The second means another Cash-fllow login already uses that wallet for payouts. Give each login its own Freighter account.</p>
         </Faq>
 
         <Faq icon={Puzzle} question="“You need the Freighter wallet extension” but I installed it">
@@ -751,7 +751,7 @@ function Troubleshooting() {
         <Faq icon={WifiOff} question="Other messages from the escrow">
           <ul className="flex flex-col gap-2">
             {[
-              ["Escrow payments are paused right now. Try again later.", "Lumenbay paused payments for a moment. Try again a bit later."],
+              ["Escrow payments are paused right now. Try again later.", "Cash-fllow paused payments for a moment. Try again a bit later."],
               ["An identical escrow already exists. Refresh and try again.", "Refresh the page and start checkout again."],
               ["This escrow is already funded.", "The money is already locked. Open the order from My purchases."],
               ["The escrow isn't in the right state for that action.", "Someone already acted on it. Tap “Refresh from chain” on the order."],
@@ -792,8 +792,8 @@ function Troubleshooting() {
 
 const GLOSSARY: { term: string; icon: typeof Lock; def: string }[] = [
   { term: "Escrow", icon: Lock, def: "A locked box for money. The buyer puts the payment in; it only comes out when the buyer confirms delivery, or when an admin settles a dispute." },
-  { term: "Smart contract", icon: BookOpen, def: "A small program that lives on Stellar and follows its rules exactly. Lumenbay's escrow is one. Nobody, including Lumenbay, can bend its rules." },
-  { term: "Wallet", icon: Wallet, def: "The app that holds your money and asks before anything is paid. On Lumenbay that's Freighter." },
+  { term: "Smart contract", icon: BookOpen, def: "A small program that lives on Stellar and follows its rules exactly. Cash-fllow's escrow is one. Nobody, including Cash-fllow, can bend its rules." },
+  { term: "Wallet", icon: Wallet, def: "The app that holds your money and asks before anything is paid. On Cash-fllow that's Freighter." },
   { term: "Wallet address", icon: Hash, def: "Your account's public number on Stellar, 56 characters starting with G. Safe to share: people need it to pay you." },
   { term: "Recovery phrase", icon: KeyRound, def: "The 12 secret words that can restore your wallet. Never share them. Whoever has them owns the wallet." },
   { term: "Payout wallet", icon: CircleDollarSign, def: "The wallet your sales money is sent to. You choose it on the Wallet page." },
@@ -803,7 +803,7 @@ const GLOSSARY: { term: string; icon: typeof Lock; def: string }[] = [
   { term: "Friendbot", icon: Droplets, def: "A helper run by Stellar that gives out free test XLM, so you can try things." },
   { term: "Transaction hash", icon: Hash, def: "A long code that acts like a receipt number for one action on Stellar. Paste it into stellar.expert to see exactly what happened." },
   { term: "Account reserve", icon: Lock, def: "A small amount every Stellar account must keep and can't spend. It's why you need a little more than the price." },
-  { term: "Dispute", icon: Gavel, def: "The buyer's way of saying “something's wrong”. The money stays locked until a Lumenbay admin decides." },
+  { term: "Dispute", icon: Gavel, def: "The buyer's way of saying “something's wrong”. The money stays locked until a Cash-fllow admin decides." },
 ];
 
 function Glossary() {
@@ -864,7 +864,7 @@ function Outro() {
         </div>
       </div>
       <p className="relative mt-6 flex items-center gap-2 text-xs text-white/45">
-        <HelpCircle className="h-3.5 w-3.5" aria-hidden /> Lumenbay never asks for your recovery phrase, and never holds your money.
+        <HelpCircle className="h-3.5 w-3.5" aria-hidden /> Cash-fllow never asks for your recovery phrase, and never holds your money.
       </p>
     </section>
   );

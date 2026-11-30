@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Lumenbay secure P2P marketplace preview";
+export const alt = "Cash-fllow secure P2P marketplace preview";
 export const size = {
   width: 1200,
   height: 630,
@@ -41,7 +41,7 @@ export default async function Image() {
             }}
           >
             <img src={iconSrc} alt="" width={72} height={72} />
-            Lumenbay
+            Cash-fllow
           </div>
           <div
             style={{

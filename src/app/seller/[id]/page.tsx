@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: seller.displayName,
     description:
-      seller.bio ?? `Items for sale from ${seller.displayName} on Lumenbay.`,
+      seller.bio ?? `Items for sale from ${seller.displayName} on Cash-fllow.`,
   };
 }
 

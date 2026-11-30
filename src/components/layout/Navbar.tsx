@@ -156,12 +156,12 @@ export default function Navbar() {
   return (
     <header className="fixed left-0 right-0 top-0 z-50 flex h-14 items-center gap-2 border-b border-line bg-bg/80 px-3 backdrop-blur-xl backdrop-saturate-150 sm:gap-3 sm:px-5">
       {/* Wordmark */}
-      <Link href="/home" className="group flex shrink-0 items-center gap-2" aria-label="Lumenbay home">
+      <Link href="/home" className="group flex shrink-0 items-center gap-2" aria-label="Cash-fllow home">
         <span className="grid h-8 w-8 place-items-center rounded-[10px] bg-white shadow-[0_0_0_1px_var(--line),0_6px_16px_-6px_rgba(224,72,59,0.55)] transition-transform group-hover:-rotate-6">
           <Image src="/logo-icon.png" alt="" width={20} height={20} priority />
         </span>
         <span className="font-display hidden text-[17px] font-extrabold tracking-[-0.02em] text-ink md:inline">
-          Lumenbay
+          Cash-fllow
         </span>
       </Link>
 
@@ -169,7 +169,7 @@ export default function Navbar() {
       <form onSubmit={handleSearch} role="search" className="mx-auto flex h-10 min-w-0 max-w-xl flex-1">
         <div className="group/search relative flex h-full w-full items-center rounded-full border border-line bg-surface-2 pl-3.5 pr-1 transition-colors focus-within:border-accent focus-within:bg-surface focus-within:shadow-[0_0_0_4px_var(--accent-soft)]">
           <Search className="h-4 w-4 shrink-0 text-ink-faint transition-colors group-focus-within/search:text-accent" aria-hidden />
-          <label htmlFor="nav-search" className="sr-only">Search Lumenbay</label>
+          <label htmlFor="nav-search" className="sr-only">Search Cash-fllow</label>
           <input
             id="nav-search"
             ref={searchRef}
@@ -199,11 +199,11 @@ export default function Navbar() {
           className="relative hidden items-center gap-1.5 overflow-hidden rounded-full bg-linear-to-r from-[#E0483B] to-[#FF7A59] px-3.5 py-2 text-xs font-bold text-white shadow-[0_8px_20px_-8px_rgba(224,72,59,0.8)] transition hover:brightness-110 sm:flex"
         >
           <Store className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{user ? "Sell an item" : "Sell on Lumenbay"}</span>
+          <span>{user ? "Sell an item" : "Sell on Cash-fllow"}</span>
         </Link>
         <Link
           href={user ? "/dashboard/selling/new" : "/auth/register"}
-          aria-label={user ? "Sell an item" : "Sell on Lumenbay"}
+          aria-label={user ? "Sell an item" : "Sell on Cash-fllow"}
           className="grid h-9 w-9 place-items-center rounded-full bg-linear-to-r from-[#E0483B] to-[#FF7A59] text-white sm:hidden"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />

@@ -54,7 +54,7 @@ export async function readChain(id: bigint): Promise<OnChainEscrow> {
   try {
     escrow = await readEscrow(id);
   } catch (e) {
-    console.error("[lumenbay:orders] chain read failed", { id: id.toString(), error: String(e) });
+    console.error("[Cash-fllow:orders] chain read failed", { id: id.toString(), error: String(e) });
     throw new OrderApiError(502, "Couldn't reach the Stellar network. Try again in a moment.");
   }
   if (!escrow) throw new OrderApiError(404, `Escrow #${id} doesn't exist on ${STELLAR.network}.`);
@@ -73,13 +73,13 @@ export async function findEscrowRow(admin: Admin, id: bigint): Promise<EscrowRow
 }
 
 export function dbError(what: string, error: { message: string; code?: string }) {
-  console.error(`[lumenbay:orders] ${what} failed`, error);
+  console.error(`[Cash-fllow:orders] ${what} failed`, error);
   return new OrderApiError(500, "Couldn't save to the database. Your money is safe on-chain; try again.");
 }
 
 export async function notify(admin: Admin, userId: string, item: { type: "order" | "payment"; severity: "success" | "info" | "warning"; title: string; description: string; href: string }) {
   const { error } = await admin.from("activity_items").insert({ user_id: userId, ...item });
-  if (error) console.error("[lumenbay:orders] notification failed", error); // never block the order on this
+  if (error) console.error("[Cash-fllow:orders] notification failed", error); // never block the order on this
 }
 
 export function stroopsToXlmString(stroops: bigint): string {
@@ -104,8 +104,8 @@ export async function recordOrder(userId: string, id: bigint, hashes: { createTx
   const chain = await readChain(id);
 
   const tag = parseOrderTag(chain.metadata);
-  if (!tag) throw new OrderApiError(422, "This escrow wasn't created by Lumenbay checkout, so it can't be recorded as an order.");
-  if (tag.buyerUserId !== userId) throw new OrderApiError(403, "This escrow was paid from a different Lumenbay account.");
+  if (!tag) throw new OrderApiError(422, "This escrow wasn't created by Cash-fllow checkout, so it can't be recorded as an order.");
+  if (tag.buyerUserId !== userId) throw new OrderApiError(403, "This escrow was paid from a different Cash-fllow account.");
   if (chain.status === "Pending") throw new OrderApiError(409, "The payment isn't locked yet. Finish payment first.");
   if (chain.status === "Cancelled") throw new OrderApiError(409, "This escrow was cancelled before it was paid.");
   if (chain.token !== STELLAR.xlmTokenId) throw new OrderApiError(422, "This escrow isn't paid in XLM.");
@@ -228,7 +228,7 @@ export async function recordOrder(userId: string, id: bigint, hashes: { createTx
     }),
   ]);
 
-  console.info("[lumenbay:orders] recorded", { escrow: id.toString(), orderId, buyer: userId, seller: product.seller_id });
+  console.info("[Cash-fllow:orders] recorded", { escrow: id.toString(), orderId, buyer: userId, seller: product.seller_id });
 
   // The chain may already be past Funded (e.g. recorded late, after a release).
   if (chain.status !== "Funded") return syncOrder(userId, id, {});
@@ -308,7 +308,7 @@ export async function applyChainState(admin: Admin, row: EscrowRow, chain: OnCha
         notify(admin, row.seller_id, { type: "order", severity: "warning", title: `Dispute closed: ${row.asset_name}`, description: "The dispute was reviewed and the buyer is refunded.", href }),
       ]);
     }
-    console.info("[lumenbay:orders] synced", { escrow: id.toString(), from: row.current_state, to: state });
+    console.info("[Cash-fllow:orders] synced", { escrow: id.toString(), from: row.current_state, to: state });
   }
 
   return state;
@@ -332,9 +332,9 @@ async function storeDisputeNote(admin: Admin, rowId: string, id: bigint, note: s
       .from("escrows")
       .update({ dispute_note: text, dispute_reason: latest.reason })
       .eq("id", rowId);
-    if (error) console.error("[lumenbay:orders] store dispute note failed", error);
+    if (error) console.error("[Cash-fllow:orders] store dispute note failed", error);
   } catch (e) {
-    console.error("[lumenbay:orders] store dispute note failed", e); // the dispute itself is on-chain already
+    console.error("[Cash-fllow:orders] store dispute note failed", e); // the dispute itself is on-chain already
   }
 }
 
@@ -382,6 +382,6 @@ export async function markShipped(userId: string, id: bigint, note: string) {
     href: `/dashboard/escrow/${id}`,
   });
 
-  console.info("[lumenbay:orders] shipped", { escrow: id.toString(), seller: userId });
+  console.info("[Cash-fllow:orders] shipped", { escrow: id.toString(), seller: userId });
   return { orderId: row.order_id, state: "in_transit" as DbEscrowState };
 }

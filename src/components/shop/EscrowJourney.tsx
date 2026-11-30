@@ -2,7 +2,7 @@ import { BadgeCheck, Lock, PackageCheck, Wallet, type LucideIcon } from "lucide-
 import { cn } from "@/lib/utils";
 
 /**
- * The four steps every Lumenbay purchase goes through, drawn as a journey
+ * The four steps every Cash-fllow purchase goes through, drawn as a journey
  * along a rail whose dashes flow from buyer to seller.
  *
  * `band` is the wide, fixed-dark version for the home page. `panel` is the
@@ -26,7 +26,7 @@ function stepsFor(amount?: string): Step[] {
     {
       icon: Lock,
       title: "Funds stay locked",
-      body: "Neither the seller nor Lumenbay can move them while the order is open.",
+      body: "Neither the seller nor Cash-fllow can move them while the order is open.",
     },
     {
       icon: PackageCheck,

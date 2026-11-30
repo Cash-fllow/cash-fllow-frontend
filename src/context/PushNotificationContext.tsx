@@ -41,7 +41,7 @@ const PushNotificationContext = createContext<
   PushNotificationContextType | undefined
 >(undefined);
 
-const TEST_NOTIFICATION_TITLE = "Lumenbay alert";
+const TEST_NOTIFICATION_TITLE = "Cash-fllow alert";
 
 function getNotificationBody() {
   return "You have a new marketplace update ready to review.";
@@ -213,7 +213,7 @@ export function PushNotificationProvider({
         body: getNotificationBody(),
         icon: "/icon.png",
         badge: "/icon.png",
-        tag: "marketx-test-notification",
+        tag: "Cash-fllow-test-notification",
         data: {
           url: "/dashboard/orders",
         },

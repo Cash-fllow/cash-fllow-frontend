@@ -16,18 +16,18 @@ self.addEventListener("push", (event) => {
       payload = event.data.json();
     } catch {
       payload = {
-        title: "Lumenbay alert",
+        title: "Cash-fllow alert",
         body: event.data.text(),
       };
     }
   }
 
-  const title = payload.title || "Lumenbay alert";
+  const title = payload.title || "Cash-fllow alert";
   const options = {
-    body: payload.body || "You have a new Lumenbay update.",
+    body: payload.body || "You have a new Cash-fllow update.",
     icon: payload.icon || NOTIFICATION_ICON,
     badge: payload.badge || NOTIFICATION_ICON,
-    tag: payload.tag || "marketx-update",
+    tag: payload.tag || "Cash-fllow-update",
     data: {
       url: payload.url || "/dashboard/orders",
     },

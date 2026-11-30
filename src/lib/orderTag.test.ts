@@ -15,14 +15,14 @@ describe("order tag", () => {
   });
 
   it("rejects the older tag that had no buyer", () => {
-    expect(parseOrderTag(`lumenbay:${PRODUCT}:${crypto.randomUUID()}`)).toBeNull();
+    expect(parseOrderTag(`Cash-fllow:${PRODUCT}:${crypto.randomUUID()}`)).toBeNull();
   });
 
   it("rejects malformed tags", () => {
     expect(parseOrderTag(null)).toBeNull();
     expect(parseOrderTag("")).toBeNull();
     expect(parseOrderTag(`other:${PRODUCT}:${BUYER}:x`)).toBeNull();
-    expect(parseOrderTag(`lumenbay:not-a-uuid:${BUYER}:x`)).toBeNull();
-    expect(parseOrderTag(`lumenbay:${PRODUCT}:${BUYER}:`)).toBeNull();
+    expect(parseOrderTag(`Cash-fllow:not-a-uuid:${BUYER}:x`)).toBeNull();
+    expect(parseOrderTag(`Cash-fllow:${PRODUCT}:${BUYER}:`)).toBeNull();
   });
 });

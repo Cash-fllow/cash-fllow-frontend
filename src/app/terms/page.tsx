@@ -3,7 +3,7 @@ import LegalPage from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "The rules for buying and selling on Lumenbay.",
+  description: "The rules for buying and selling on Cash-fllow.",
 };
 
 export default function TermsPage() {
@@ -11,7 +11,7 @@ export default function TermsPage() {
     <LegalPage title="Terms of Service" updated="21 November 2026">
       <section>
         <p>
-          By using Lumenbay you agree to these terms. If you do not agree, please do not use the
+          By using Cash-fllow you agree to these terms. If you do not agree, please do not use the
           service.
         </p>
       </section>
@@ -19,7 +19,7 @@ export default function TermsPage() {
       <section>
         <h2>Early access</h2>
         <p>
-          Lumenbay is in early access and runs on the Stellar testnet. Testnet assets have no real
+          Cash-fllow is in early access and runs on the Stellar testnet. Testnet assets have no real
           value. Features may change, break or be reset while we build, and the service is provided
           &ldquo;as is&rdquo; without warranties.
         </p>
@@ -43,7 +43,7 @@ export default function TermsPage() {
             buyer confirms delivery, or as decided in a dispute.
           </li>
           <li>
-            Lumenbay never holds your funds. Blockchain transactions are final once confirmed and cannot
+            Cash-fllow never holds your funds. Blockchain transactions are final once confirmed and cannot
             be reversed by us.
           </li>
           <li>Illegal, stolen, counterfeit or dangerous items are not allowed.</li>
@@ -61,7 +61,7 @@ export default function TermsPage() {
       <section>
         <h2>Liability</h2>
         <p>
-          To the extent the law allows, Lumenbay is not liable for losses arising from transactions
+          To the extent the law allows, Cash-fllow is not liable for losses arising from transactions
           between users, wallet or network issues, or smart contract behaviour.
         </p>
       </section>
@@ -71,8 +71,8 @@ export default function TermsPage() {
         <p>
           We may update these terms and will change the date above when we do. Questions can be raised
           at{" "}
-          <a className="text-accent hover:text-accent-hover" href="https://github.com/Lumenbay">
-            github.com/Lumenbay
+          <a className="text-accent hover:text-accent-hover" href="https://github.com/Cash-fllow">
+            github.com/Cash-fllow
           </a>
           .
         </p>

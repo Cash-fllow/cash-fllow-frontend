@@ -26,9 +26,9 @@ const faqs: FAQItem[] = [
   {
     id: "1",
     category: "Getting Started",
-    question: "What is Lumenbay?",
+    question: "What is Cash-fllow?",
     answer:
-      "Lumenbay is a decentralized peer-to-peer marketplace built on the Stellar Network. It uses Soroban Smart Contracts to provide secure escrow services, ensuring safe transactions between buyers and sellers without intermediaries.",
+      "Cash-fllow is a decentralized peer-to-peer marketplace built on the Stellar Network. It uses Soroban Smart Contracts to provide secure escrow services, ensuring safe transactions between buyers and sellers without intermediaries.",
   },
   {
     id: "2",
@@ -49,7 +49,7 @@ const faqs: FAQItem[] = [
     category: "Escrow",
     question: "What happens if I don't confirm receipt?",
     answer:
-      "Your payment stays locked in escrow until you confirm. Nothing is released automatically, so confirm as soon as the item arrives: the seller only gets paid when you do. If something is wrong, open a dispute instead and a Lumenbay admin will review it.",
+      "Your payment stays locked in escrow until you confirm. Nothing is released automatically, so confirm as soon as the item arrives: the seller only gets paid when you do. If something is wrong, open a dispute instead and a Cash-fllow admin will review it.",
   },
   {
     id: "5",
@@ -63,14 +63,14 @@ const faqs: FAQItem[] = [
     category: "Payments",
     question: "What cryptocurrencies are supported?",
     answer:
-      "Currently, Lumenbay supports XLM (Stellar Lumens) as the primary payment method. We're working on adding support for other Stellar-based assets in the future.",
+      "Currently, Cash-fllow supports XLM (Stellar Lumens) as the primary payment method. We're working on adding support for other Stellar-based assets in the future.",
   },
   {
     id: "7",
     category: "Payments",
     question: "Are there any fees?",
     answer:
-      "Lumenbay charges a 1% platform fee on completed orders, paid by the seller when the payment is released. Buyers pay exactly the listed price, plus Stellar network fees of under 0.01 XLM per step.",
+      "Cash-fllow charges a 1% platform fee on completed orders, paid by the seller when the payment is released. Buyers pay exactly the listed price, plus Stellar network fees of under 0.01 XLM per step.",
   },
   {
     id: "8",
@@ -91,14 +91,14 @@ const faqs: FAQItem[] = [
     category: "Security",
     question: "Is my wallet secure?",
     answer:
-      "Your wallet keys never leave your device. Lumenbay uses Freighter Wallet, which stores your private keys locally. We never have access to your funds - all transactions are executed through smart contracts.",
+      "Your wallet keys never leave your device. Cash-fllow uses Freighter Wallet, which stores your private keys locally. We never have access to your funds - all transactions are executed through smart contracts.",
   },
   {
     id: "11",
     category: "Security",
     question: "What if I lose access to my wallet?",
     answer:
-      "Always backup your wallet's secret key or recovery phrase. If you lose access, Lumenbay cannot recover your funds. Store your backup securely offline.",
+      "Always backup your wallet's secret key or recovery phrase. If you lose access, Cash-fllow cannot recover your funds. Store your backup securely offline.",
   },
 ];
 
@@ -145,7 +145,7 @@ export default function HelpPage() {
             Help & FAQ
           </h1>
           <p className="text-ink-faint text-base">
-            Find answers to common questions about Lumenbay
+            Find answers to common questions about Cash-fllow
           </p>
         </div>
 
@@ -279,7 +279,7 @@ export default function HelpPage() {
             support team.
           </p>
           <a
-            href="mailto:support@marketx.com"
+            href="mailto:support@cash-fllow.com"
             className="inline-block px-5 py-2.5 bg-accent hover:bg-accent-hover text-on-accent rounded-lg text-sm font-bold transition-colors"
           >
             Contact Support

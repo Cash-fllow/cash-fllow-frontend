@@ -1,9 +1,9 @@
 /**
  * The tag written into each escrow's on-chain metadata at checkout.
  *
- *   lumenbay:<productId>:<buyerUserId>:<nonce>
+ *   Cash-fllow:<productId>:<buyerUserId>:<nonce>
  *
- * It ties the on-chain escrow to a listing and to the Lumenbay account that
+ * It ties the on-chain escrow to a listing and to the Cash-fllow account that
  * paid, which is what lets the server record the order without trusting the
  * browser: it reads the tag back from the contract. The nonce keeps every
  * purchase unique, because the contract rejects a second escrow with the same
@@ -19,14 +19,14 @@ export interface OrderTag {
 }
 
 export function buildOrderTag(productId: string, buyerUserId: string, nonce: string = crypto.randomUUID()): string {
-  return `lumenbay:${productId}:${buyerUserId}:${nonce}`;
+  return `Cash-fllow:${productId}:${buyerUserId}:${nonce}`;
 }
 
 /** Null for anything that isn't a well-formed tag, including the older two-part ones. */
 export function parseOrderTag(tag: string | null | undefined): OrderTag | null {
   if (!tag) return null;
   const parts = tag.split(":");
-  if (parts.length !== 4 || parts[0] !== "lumenbay") return null;
+  if (parts.length !== 4 || parts[0] !== "Cash-fllow") return null;
   const [, productId, buyerUserId, nonce] = parts;
   if (!UUID.test(productId) || !UUID.test(buyerUserId) || !nonce) return null;
   return { productId, buyerUserId, nonce };

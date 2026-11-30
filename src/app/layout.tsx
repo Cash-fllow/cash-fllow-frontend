@@ -41,7 +41,7 @@ const jetbrains = JetBrains_Mono({
 const themeScript = `
 (function(){
   try {
-    var t = localStorage.getItem('marketx-theme');
+    var t = localStorage.getItem('Cash-fllow-theme');
     if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
   } catch (e) {}
 })();
@@ -52,13 +52,13 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3001",
   ),
   title: {
-    default: "Lumenbay | Secure P2P Marketplace",
-    template: "%s | Lumenbay",
+    default: "Cash-fllow | Secure P2P Marketplace",
+    template: "%s | Cash-fllow",
   },
   description:
     "The safest way to trade anything, peer-to-peer. Secured by Stellar smart contract escrow.",
   keywords: [
-    "Lumenbay",
+    "Cash-fllow",
     "P2P marketplace",
     "escrow",
     "Stellar",
@@ -66,10 +66,10 @@ export const metadata: Metadata = {
     "XLM",
     "USDC",
   ],
-  applicationName: "Lumenbay",
-  authors: [{ name: "Lumenbay" }],
-  creator: "Lumenbay",
-  publisher: "Lumenbay",
+  applicationName: "Cash-fllow",
+  authors: [{ name: "Cash-fllow" }],
+  creator: "Cash-fllow",
+  publisher: "Cash-fllow",
   alternates: { canonical: "/" },
   robots: {
     index: true,
@@ -83,17 +83,17 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Lumenbay | Secure P2P Marketplace",
+    title: "Cash-fllow | Secure P2P Marketplace",
     description:
       "The safest way to trade anything, peer-to-peer. Secured by Stellar smart contract escrow.",
     url: "/",
-    siteName: "Lumenbay",
+    siteName: "Cash-fllow",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lumenbay | Secure P2P Marketplace",
+    title: "Cash-fllow | Secure P2P Marketplace",
     description:
       "The safest way to trade anything, peer-to-peer. Secured by Stellar smart contract escrow.",
   },

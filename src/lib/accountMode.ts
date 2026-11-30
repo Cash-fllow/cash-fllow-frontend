@@ -14,8 +14,8 @@ import { useEffect, useSyncExternalStore } from "react";
 
 export type AccountMode = "buying" | "selling";
 
-const KEY = "lumenbay-mode";
-const EVENT = "lumenbay-mode-change";
+const KEY = "Cash-fllow-mode";
+const EVENT = "Cash-fllow-mode-change";
 
 export const MODE_HOME: Record<AccountMode, string> = {
   buying: "/dashboard/buying",

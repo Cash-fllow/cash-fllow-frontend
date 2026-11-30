@@ -14,7 +14,7 @@ export function orderRoute(handler: (userId: string, body: Record<string, unknow
       return NextResponse.json(await handler(userId, body));
     } catch (e) {
       if (e instanceof OrderApiError) return NextResponse.json({ error: e.message }, { status: e.status });
-      console.error("[lumenbay:orders] unexpected", e);
+      console.error("[Cash-fllow:orders] unexpected", e);
       return NextResponse.json({ error: "Something went wrong on our side. Your money is safe on-chain; try again." }, { status: 500 });
     }
   };

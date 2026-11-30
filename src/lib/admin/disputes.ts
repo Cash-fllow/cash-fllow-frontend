@@ -4,7 +4,7 @@ import type { OnChainStatus } from "@/lib/stellar/chain";
  * Dispute resolution rules, kept pure so they can be tested without a chain
  * or a database.
  *
- * What the contract supports (Lumenbay-contract `main`, lifecycle.rs):
+ * What the contract supports (Cash-fllow-contract `main`, lifecycle.rs):
  *   resolve_dispute(escrow_id, resolution)  0 = release to seller, 1 = refund buyer
  *   - signed by the contract admin (or the escrow's arbiter, if it has one);
  *   - all or nothing: there is no admin split. A split exists only when both

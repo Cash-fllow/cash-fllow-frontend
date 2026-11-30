@@ -33,8 +33,8 @@ export interface PaymentEvent {
   contractId: string;
 }
 
-const KEY = "lumenbay-payment-journal";
-const CHANGE_EVENT = "lumenbay-payment-journal-change";
+const KEY = "Cash-fllow-payment-journal";
+const CHANGE_EVENT = "Cash-fllow-payment-journal-change";
 const MAX_EVENTS = 500;
 
 export function parseJournal(raw: string | null): PaymentEvent[] {
@@ -83,7 +83,7 @@ export function recordPaymentEvent(event: Omit<PaymentEvent, "id" | "at">): Paym
     // Storage can be unavailable (private mode). The console line below still records it.
   }
   const log = event.step === "step_failed" ? console.error : console.info;
-  log("[lumenbay:payment]", full);
+  log("[Cash-fllow:payment]", full);
   void persist(full);
   return full;
 }
@@ -111,9 +111,9 @@ async function persist(e: PaymentEvent) {
       error_message: e.errorMessage?.slice(0, 1000) ?? null,
       client_at: e.at,
     });
-    if (error) console.warn("[lumenbay:payment] audit write failed", error.message);
+    if (error) console.warn("[Cash-fllow:payment] audit write failed", error.message);
   } catch (err) {
-    console.warn("[lumenbay:payment] audit write failed", err);
+    console.warn("[Cash-fllow:payment] audit write failed", err);
   }
 }
 

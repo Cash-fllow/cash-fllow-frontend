@@ -3,7 +3,7 @@ import { Networks } from "@stellar/stellar-sdk";
 /**
  * Public Stellar settings. Nothing here is secret: contract IDs and RPC URLs
  * are visible on-chain anyway. Defaults point at the current testnet
- * deployment (see Lumenbay-contract/docs/deploy-testnet.md) so the app works
+ * deployment (see Cash-fllow-contract/docs/deploy-testnet.md) so the app works
  * without extra setup; set the env vars to point elsewhere.
  */
 const network = (process.env.NEXT_PUBLIC_STELLAR_NETWORK ?? "testnet") as "testnet" | "mainnet";

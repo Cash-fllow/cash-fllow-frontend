@@ -15,7 +15,7 @@ export function adminRoute(handler: (session: AdminSession, body: Record<string,
       return NextResponse.json(await handler(session, body, request), { headers: { "Cache-Control": "no-store" } });
     } catch (e) {
       if (e instanceof OrderApiError) return NextResponse.json({ error: e.message }, { status: e.status });
-      console.error("[lumenbay:admin] unexpected", e);
+      console.error("[Cash-fllow:admin] unexpected", e);
       return NextResponse.json({ error: "Something went wrong on our side. Nothing on-chain was changed by this request." }, { status: 500 });
     }
   };
