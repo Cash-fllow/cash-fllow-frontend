@@ -38,7 +38,6 @@ See [`.env.example`](./.env.example) for the public environment variables. Never
 ## Documentation
 
 - [Supabase setup](./SUPABASE_SETUP.md)
-- [Storybook](./STORYBOOK.md)
 - [Contributing](./CONTRIBUTING.md)
 
 ## License
