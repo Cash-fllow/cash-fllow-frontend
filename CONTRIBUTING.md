@@ -42,6 +42,8 @@ The dev server runs at `http://localhost:3000` by default.
 | `pnpm lint` | ESLint (Next.js core-web-vitals + TypeScript + react-hooks rules) |
 | `pnpm exec tsc --noEmit` | Typecheck without emitting output |
 | `pnpm test` | Run the test suite (Vitest + React Testing Library) |
+| `pnpm storybook` | Browse UI components in isolation at `http://localhost:6006` |
+| `pnpm build-storybook` | Build the static Storybook site |
 
 Run all four of `lint`, `tsc --noEmit`, `test`, and `build` before opening a
 PR — this is exactly what `.github/workflows/ci.yml` runs, so if they pass
@@ -133,7 +135,7 @@ src/
   hooks/          Shared custom hooks
   lib/            Utilities, validation schemas, config, non-React logic
   providers/      Top-level provider wrappers (e.g. React Query)
-
+.storybook/       Storybook configuration
 ```
 
 When adding a new component, put it under the `components/<domain>/`
