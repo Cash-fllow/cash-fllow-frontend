@@ -29,6 +29,8 @@ The development server runs on `http://localhost:3001` by default. Do not use np
 | `pnpm build` | Create a production build |
 | `pnpm test` | Run unit tests |
 | `pnpm lint` | Lint the codebase |
+| `pnpm storybook` | Start Storybook |
+| `pnpm build-storybook` | Build the static Storybook site |
 
 ## Configuration
 
@@ -37,6 +39,7 @@ See [`.env.example`](./.env.example) for the public environment variables. Never
 ## Documentation
 
 - [Supabase setup](./SUPABASE_SETUP.md)
+- [Storybook](./STORYBOOK.md)
 - [Contributing](./CONTRIBUTING.md)
 
 ## License
