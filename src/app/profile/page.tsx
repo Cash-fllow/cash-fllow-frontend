@@ -32,9 +32,9 @@ function ProfileSkeleton() {
 export default function ProfilePage() {
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
   const [formData, setFormData] = useState({
-    name: "",
-    location: "",
-    bio: "",
+    name: "Nova Goods",
+    location: "Remote",
+    bio: "Manage your public profile details below.",
   });
   const { user, isLoading } = useAuth();
   const { toast } = useToast();
@@ -54,7 +54,7 @@ export default function ProfilePage() {
     });
     toast({
       title: "Profile saved",
-      description: "Your settings were updated locally in this demo build.",
+      description: "Profile settings saved locally in this development build.",
       variant: "success",
     });
   };
