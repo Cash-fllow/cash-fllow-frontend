@@ -6,9 +6,9 @@ const config: StorybookConfig = {
     "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
   ],
   addons: [
-    "@storybook/addon-essentials",
-    "@storybook/addon-interactions",
+    "@storybook/addon-docs",
     "@storybook/addon-a11y",
+    "@storybook/addon-vitest",
     "@chromatic-com/storybook",
   ],
   framework: {
@@ -16,9 +16,6 @@ const config: StorybookConfig = {
     options: {},
   },
   staticDirs: ["../public"],
-  docs: {
-    autodocs: "tag",
-  },
 };
 
 export default config;
