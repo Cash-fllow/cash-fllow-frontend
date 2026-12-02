@@ -29,7 +29,6 @@ The development server runs on `http://localhost:3001` by default. Do not use np
 | `pnpm build` | Create a production build |
 | `pnpm test` | Run unit tests |
 | `pnpm lint` | Lint the codebase |
-| `pnpm storybook` | Start Storybook |
 
 ## Configuration
 
