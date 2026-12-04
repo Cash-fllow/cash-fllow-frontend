@@ -69,10 +69,9 @@ export function ProductCard({
           .join(" ")}
       >
         {imageUrl ? (
-          // ✅ FIX: Use a standard <img> tag instead of next/image.
-          // next/image requires a running Next.js server for the image optimisation API
-          // which is not available in Storybook. The `object-cover` class replicates the
-          // same visual behaviour. For production, swap back to <Image> in the real app.
+          // A plain <img> keeps this card usable in any rendering context. The
+          // `object-cover` class matches the crop used by next/image elsewhere
+          // in the catalogue.
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={imageUrl}

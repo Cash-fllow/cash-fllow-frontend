@@ -1,5 +1,7 @@
 "use client";
 
+import { activityFixtures } from "@/lib/fixtures/activity";
+
 export type ActivityType =
   | "listing"
   | "order"
@@ -31,38 +33,7 @@ export interface ActivityInput {
 
 export const ACTIVITY_STORAGE_KEY = "Cash-fllow_activity_feed";
 
-export const DEFAULT_ACTIVITIES: ActivityItem[] = [
-  {
-    id: "act-seed-1",
-    type: "security",
-    severity: "success",
-    title: "Wallet connected successfully",
-    description: "Your Freighter wallet was linked to this session.",
-    timestamp: "2026-04-29T10:25:00.000Z",
-    href: "/profile",
-    isRead: false,
-  },
-  {
-    id: "act-seed-2",
-    type: "order",
-    severity: "info",
-    title: "Escrow order updated",
-    description: "Order #MX-1048 moved to in-transit and awaits buyer confirmation.",
-    timestamp: "2026-04-29T09:25:00.000Z",
-    href: "/dashboard/orders",
-    isRead: true,
-  },
-  {
-    id: "act-seed-3",
-    type: "listing",
-    severity: "success",
-    title: "Listing published",
-    description: "Digital artwork was prepared for escrow deployment.",
-    timestamp: "2026-04-29T08:20:00.000Z",
-    href: "/dashboard/selling",
-    isRead: true,
-  },
-];
+export const DEFAULT_ACTIVITIES: ActivityItem[] = activityFixtures;
 
 export function createActivityId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
