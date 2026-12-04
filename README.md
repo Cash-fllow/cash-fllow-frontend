@@ -29,10 +29,11 @@ The development server runs on `http://localhost:3001` by default. Do not use np
 | `pnpm build` | Create a production build |
 | `pnpm test` | Run unit tests |
 | `pnpm lint` | Lint the codebase |
+| `pnpm run check:public-env` | Check that every `NEXT_PUBLIC_*` value is documented and non-secret |
 
 ## Configuration
 
-See [`.env.example`](./.env.example) for the public environment variables. Never commit real keys or a populated `.env.local`.
+See [`.env.example`](./.env.example) for every environment variable. Values prefixed `NEXT_PUBLIC_` are inlined into the browser bundle and must be safe to publish; secrets (such as `SUPABASE_SERVICE_ROLE_KEY`) stay server-only. Never commit real keys or a populated `.env.local`.
 
 ## Documentation
 

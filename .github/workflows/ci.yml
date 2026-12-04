@@ -27,6 +27,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Check public environment
+        run: pnpm run check:public-env
+
       - name: Lint
         run: pnpm run lint
 
