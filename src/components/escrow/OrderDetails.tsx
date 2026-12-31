@@ -9,12 +9,10 @@ import {
   Wallet,
   ShieldAlert,
   ArrowRight,
+  Loader2,
+  RefreshCw,
 } from "lucide-react";
-import {
-  EscrowState,
-  EscrowTransaction,
-  mockTransaction,
-} from "@/lib/escrowData";
+import { EscrowState, EscrowTransaction } from "@/lib/escrowData";
 import { cn } from "@/lib/utils";
 import TransactionTimeline from "./TransactionTimeline";
 import CountdownTimer from "./CountdownTimer";
@@ -28,14 +26,20 @@ type ViewRole = "buyer" | "seller";
 type PendingAction = "confirm-receipt" | "open-dispute" | "submit-delivery" | null;
 
 interface OrderDetailsProps {
-  initialTransaction?: EscrowTransaction;
+  initialTransaction?: EscrowTransaction | null;
+  loading?: boolean;
+  error?: string | null;
+  onRetry?: () => void;
 }
 
 export default function OrderDetails({
-  initialTransaction = mockTransaction,
+  initialTransaction,
+  loading = false,
+  error = null,
+  onRetry,
 }: OrderDetailsProps = {}) {
   const [transaction, setTransaction] =
-    useState<EscrowTransaction>(initialTransaction);
+    useState<EscrowTransaction | null>(initialTransaction ?? null);
   const [viewRole, setViewRole] = useState<ViewRole>("buyer");
   const [showConfetti, setShowConfetti] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -46,22 +50,26 @@ export default function OrderDetails({
   const handleConfirmReceipt = async () => {
     setIsProcessing(true);
     await new Promise((resolve) => setTimeout(resolve, 1500));
-    setTransaction((prev) => ({
-      ...prev,
-      currentState: "released" as EscrowState,
-      events: [
-        ...prev.events,
-        {
-          id: `ev-${prev.events.length + 1}`,
-          state: "released" as EscrowState,
-          label: "Funds Released",
-          timestamp: new Date().toISOString(),
-          actor: "buyer" as const,
-          description:
-            "Buyer confirmed receipt. Escrowed 2,500 XLM released to the seller's wallet.",
-        },
-      ],
-    }));
+    setTransaction((prev) =>
+      prev
+        ? {
+            ...prev,
+            currentState: "released" as EscrowState,
+            events: [
+              ...prev.events,
+              {
+                id: `ev-${prev.events.length + 1}`,
+                state: "released" as EscrowState,
+                label: "Funds Released",
+                timestamp: new Date().toISOString(),
+                actor: "buyer" as const,
+                description:
+                  "Buyer confirmed receipt. Escrowed funds released to the seller's wallet.",
+              },
+            ],
+          }
+        : prev,
+    );
     setIsProcessing(false);
     setShowConfetti(true);
     recordActivity({
@@ -81,22 +89,26 @@ export default function OrderDetails({
   const handleOpenDispute = async () => {
     setIsProcessing(true);
     await new Promise((resolve) => setTimeout(resolve, 1500));
-    setTransaction((prev) => ({
-      ...prev,
-      currentState: "disputed" as EscrowState,
-      events: [
-        ...prev.events,
-        {
-          id: `ev-${prev.events.length + 1}`,
-          state: "disputed" as EscrowState,
-          label: "Dispute Opened",
-          timestamp: new Date().toISOString(),
-          actor: "buyer" as const,
-          description:
-            "Buyer raised a dispute. The escrow is now frozen pending arbitration.",
-        },
-      ],
-    }));
+    setTransaction((prev) =>
+      prev
+        ? {
+            ...prev,
+            currentState: "disputed" as EscrowState,
+            events: [
+              ...prev.events,
+              {
+                id: `ev-${prev.events.length + 1}`,
+                state: "disputed" as EscrowState,
+                label: "Dispute Opened",
+                timestamp: new Date().toISOString(),
+                actor: "buyer" as const,
+                description:
+                  "Buyer raised a dispute. The escrow is now frozen pending arbitration.",
+              },
+            ],
+          }
+        : prev,
+    );
     setIsProcessing(false);
     recordActivity({
       type: "order",
@@ -115,22 +127,26 @@ export default function OrderDetails({
   const handleSubmitDelivery = async () => {
     setIsProcessing(true);
     await new Promise((resolve) => setTimeout(resolve, 1500));
-    setTransaction((prev) => ({
-      ...prev,
-      currentState: "in_transit" as EscrowState,
-      events: [
-        ...prev.events,
-        {
-          id: `ev-${prev.events.length + 1}`,
-          state: "in_transit" as EscrowState,
-          label: "Delivery Proof Submitted",
-          timestamp: new Date().toISOString(),
-          actor: "seller" as const,
-          description:
-            "Seller submitted proof of delivery. Awaiting buyer confirmation.",
-        },
-      ],
-    }));
+    setTransaction((prev) =>
+      prev
+        ? {
+            ...prev,
+            currentState: "in_transit" as EscrowState,
+            events: [
+              ...prev.events,
+              {
+                id: `ev-${prev.events.length + 1}`,
+                state: "in_transit" as EscrowState,
+                label: "Delivery Proof Submitted",
+                timestamp: new Date().toISOString(),
+                actor: "seller" as const,
+                description:
+                  "Seller submitted proof of delivery. Awaiting buyer confirmation.",
+              },
+            ],
+          }
+        : prev,
+    );
     setIsProcessing(false);
     recordActivity({
       type: "listing",
@@ -156,6 +172,46 @@ export default function OrderDetails({
 
   const closeConfetti = useCallback(() => setShowConfetti(false), []);
 
+  if (loading) {
+    return (
+      <div role="status" className="flex items-center justify-center gap-2 p-10 text-sm text-neutral-400">
+        <Loader2 className="h-4 w-4 animate-spin" />
+        Loading order details…
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div role="alert" className="space-y-4 rounded-2xl border border-red-500/20 bg-red-500/10 p-6 text-sm text-red-300">
+        <p className="flex items-center gap-2 font-bold">
+          <AlertTriangle className="h-4 w-4" />
+          {error}
+        </p>
+        {onRetry && (
+          <button
+            onClick={onRetry}
+            className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-4 py-2 text-xs font-bold text-white hover:bg-white/5"
+          >
+            <RefreshCw className="h-4 w-4" />
+            Try again
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  if (!transaction) {
+    return (
+      <div className="rounded-2xl border border-white/10 bg-surface/5 p-10 text-center">
+        <p className="text-sm font-bold text-white">Order not found</p>
+        <p className="mt-1 text-xs text-neutral-400">
+          We couldn&apos;t find an escrow for this order. Check the link or go back to your orders.
+        </p>
+      </div>
+    );
+  }
+
   const needsAction = () => {
     if (
       transaction.currentState === "released" ||
@@ -175,8 +231,7 @@ export default function OrderDetails({
   > = {
     "confirm-receipt": {
       title: "Confirm Receipt?",
-      description:
-        "This will release 2,500 XLM from escrow to the seller. This action cannot be undone.",
+      description: `This will release ${transaction.priceXLM.toLocaleString()} XLM from escrow to the seller. This action cannot be undone.`,
       confirmLabel: "Release Funds",
       variant: "default",
     },
