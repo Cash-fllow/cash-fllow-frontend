@@ -38,7 +38,7 @@ The baseline scan found four concrete defects that feed the daily backlog:
 
 - Backend: five `mutation:*` scripts point at modules that do not exist in the tree.
 - Contract: the README linked to a fee document whose filename differs. Fixed in the Day 1 commit.
-- Frontend: the Storybook config and workflow referenced six packages absent from `package.json`. Resolved: the Storybook config, workflow and `STORYBOOK.md` have been removed from the repository.
+- Frontend: the Storybook config and workflow referenced six packages absent from `package.json`. Storybook was retired in favour of the built-in Next.js toolchain; the config, workflow, documentation and unused packages are gone.
 - Mobile: the repository has no CI workflow yet.
 
 No TODO, FIXME or unimplemented markers were found in the current source tree.
@@ -47,9 +47,9 @@ No TODO, FIXME or unimplemented markers were found in the current source tree.
 
 | Day | Task |
 | --- | --- |
-| 2 | ~~Add the six Storybook packages to `package.json` ... or retire the Storybook workflow.~~ Done: Storybook was retired rather than re-added; no Storybook packages, config or workflow remain. |
+| 2 | Retire the Storybook workflow: remove the unused packages, config, workflow and docs, then regenerate `pnpm-lock.yaml` so frozen installs succeed. |
 | 3 | Add unit tests for the admin dispute workspace and order filters. |
 | 4 | Replace placeholder listing and profile data with typed fixtures. |
 | 5 | Confirm every `NEXT_PUBLIC_*` value is public by design and no secret is bundled. |
-| 6 | ~~Reconcile `STORYBOOK.md` with the shipped configuration.~~ Done: Storybook tooling and docs are removed, so there is no `STORYBOOK.md` to reconcile. |
+| 6 | Keep developer documentation aligned after retiring Storybook; there is no `STORYBOOK.md` to reconcile. |
 | 7 | Produce a production build and record build metadata in the changelog. |

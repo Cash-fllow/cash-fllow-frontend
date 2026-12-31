@@ -31,7 +31,7 @@ export const filterOrders = (
 
   // Filter by search query
   if (filters.searchQuery.trim()) {
-    const query = filters.searchQuery.toLowerCase();
+    const query = filters.searchQuery.trim().toLowerCase();
     filtered = filtered.filter(
       (order) =>
         order.assetName.toLowerCase().includes(query) ||

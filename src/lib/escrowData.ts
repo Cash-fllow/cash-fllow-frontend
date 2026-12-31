@@ -1,3 +1,5 @@
+import { defaultOrderFixture } from "@/lib/fixtures/orders";
+
 export type EscrowState = "funded" | "in_escrow" | "in_transit" | "released" | "disputed";
 
 export interface EscrowTransaction {
@@ -37,3 +39,5 @@ export const ESCROW_STATES: { state: EscrowState; label: string; icon: string }[
   { state: "released", label: "Released", icon: "✅" },
 ];
 
+/** The order the local OrderDetails demo opens with. */
+export const mockTransaction: EscrowTransaction = defaultOrderFixture;
